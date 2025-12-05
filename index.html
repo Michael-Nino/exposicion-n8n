@@ -3,133 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Presentación sobre n8n - Herramientas de automatización y desarrollo low-code para flujos de trabajo">
+    <meta name="description" content="Presentación interactiva sobre n8n - Plataforma de automatización de flujos de trabajo">
     <meta name="author" content="Desarrollo Basado en Plataformas">
-    <meta name="theme-color" content="#ff6d5a">
-    <meta property="og:title" content="n8n - Automatización de Flujos de Trabajo">
-    <meta property="og:description" content="Exposición sobre herramientas de automatización low-code">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <title>n8n - Automatización de Flujos de Trabajo</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="keywords" content="n8n, automatización, workflows, integración, low-code, no-code">
+    <title>n8n - Automatización de Flujos de Trabajo | Presentación Interactiva</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body>
-    <!-- Barra de progreso -->
-    <div class="progress-bar">
-        <div class="progress" id="progress"></div>
+    <!-- Loading Screen -->
+    <div class="loading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Cargando presentación...</p>
+        </div>
     </div>
 
-    <!-- Navegación -->
-    <nav class="nav-controls">
-        <button id="prevBtn" class="nav-btn" aria-label="Anterior">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <span class="slide-counter">
-            <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
-        </span>
-        <button id="nextBtn" class="nav-btn" aria-label="Siguiente">
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <button id="fullscreenBtn" class="nav-btn" aria-label="Pantalla completa">
-            <i class="fas fa-expand"></i>
-        </button>
-    </nav>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress"></div>
+    </div>
 
-    <!-- Menú lateral -->
-    <aside class="sidebar" id="sidebar">
-        <button class="sidebar-toggle" id="sidebarToggle">
+    <!-- Presenter Indicator -->
+    <div class="presenter-indicator">
+        <div class="presenter-badge presenter-1">
+            <i class="fas fa-user"></i> Expositor 1
+        </div>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-display hidden">
+        <button class="timer-btn" id="timerToggle" title="Iniciar/Pausar">
+            <i class="fas fa-play"></i>
+        </button>
+        <span id="timerDisplay">00:00</span>
+        <button class="timer-btn" id="timerReset" title="Reiniciar">
+            <i class="fas fa-redo"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <button class="sidebar-toggle">
             <i class="fas fa-bars"></i>
         </button>
         <div class="sidebar-content">
             <h3>Contenido</h3>
+            
+            <div class="presenter-section">
+                <span class="presenter-label label-1">EXPOSITOR 1</span>
+            </div>
             <ul class="slide-list">
-                <li data-slide="0"><i class="fas fa-home"></i> Introducción</li>
-                <li data-slide="1"><i class="fas fa-question-circle"></i> ¿Qué es n8n?</li>
-                <li data-slide="2"><i class="fas fa-puzzle-piece"></i> Conceptos Clave</li>
-                <li data-slide="3"><i class="fas fa-sitemap"></i> Arquitectura</li>
-                <li data-slide="4"><i class="fas fa-balance-scale"></i> Alternativas</li>
-                <li data-slide="5"><i class="fas fa-briefcase"></i> Casos de Uso</li>
-                <li data-slide="6"><i class="fas fa-code"></i> Demo Práctica</li>
-                <li data-slide="7"><i class="fas fa-chart-line"></i> Evaluación</li>
-                <li data-slide="8"><i class="fas fa-flag-checkered"></i> Conclusiones</li>
+                <li class="active"><i class="fas fa-home"></i> Introducción</li>
+                <li><i class="fas fa-question-circle"></i> ¿Qué es n8n?</li>
+                <li><i class="fas fa-puzzle-piece"></i> Conceptos Clave</li>
+                <li><i class="fas fa-cogs"></i> Arquitectura</li>
+                <li><i class="fas fa-plug"></i> Nodos e Integraciones</li>
+            </ul>
+            
+            <div class="presenter-section">
+                <span class="presenter-label label-2">EXPOSITOR 2</span>
+            </div>
+            <ul class="slide-list">
+                <li><i class="fas fa-balance-scale"></i> Comparativa</li>
+                <li><i class="fas fa-briefcase"></i> Casos de Uso</li>
+                <li><i class="fas fa-rocket"></i> Demo Práctica</li>
+                <li><i class="fas fa-star"></i> Conclusiones</li>
             </ul>
         </div>
     </aside>
 
-    <!-- Contenedor de diapositivas -->
-    <main class="slides-container" id="slidesContainer">
+    <!-- Slides Container -->
+    <main class="slides-container">
         
         <!-- Slide 1: Introducción -->
-        <section class="slide active" id="slide-0">
-            <div class="slide-content intro-slide">
-                <div class="floating-icons">
-                    <i class="fas fa-cogs float-icon"></i>
-                    <i class="fas fa-robot float-icon"></i>
-                    <i class="fas fa-network-wired float-icon"></i>
-                    <i class="fas fa-bolt float-icon"></i>
-                </div>
+        <section class="slide active intro-slide" data-presenter="1">
+            <div class="floating-icons">
+                <i class="fas fa-code float-icon"></i>
+                <i class="fas fa-robot float-icon"></i>
+                <i class="fas fa-sync-alt float-icon"></i>
+                <i class="fas fa-database float-icon"></i>
+                <i class="fas fa-cloud float-icon"></i>
+                <i class="fas fa-cog float-icon"></i>
+            </div>
+            <div class="slide-content">
                 <h1 class="main-title animate-title">
-                    <span class="gradient-text">Herramientas de Automatización</span>
+                    <span class="gradient-text">n8n</span>
                 </h1>
-                <h2 class="subtitle animate-subtitle">Desarrollo Low-Code con n8n</h2>
-                <div class="intro-meta animate-fade">
+                <h2 class="subtitle animate-subtitle">Automatización de Flujos de Trabajo</h2>
+                <div class="intro-meta animate-fade" style="animation-delay: 0.4s">
                     <p><i class="fas fa-graduation-cap"></i> Desarrollo Basado en Plataformas</p>
-                    <p><i class="fas fa-calendar"></i> Diciembre 2025</p>
+                    <p><i class="fas fa-calendar"></i> 2024</p>
                 </div>
-                <div class="scroll-indicator">
-                    <span>Presiona <kbd>→</kbd> o haz clic para continuar</span>
+                <div class="presenters-info animate-fade" style="animation-delay: 0.5s">
+                    <div class="presenter-card">
+                        <i class="fas fa-user"></i>
+                        <span>Expositor 1</span>
+                    </div>
+                    <div class="presenter-card">
+                        <i class="fas fa-user"></i>
+                        <span>Expositor 2</span>
+                    </div>
+                </div>
+                <div class="scroll-indicator animate-fade" style="animation-delay: 0.8s">
+                    <span>Presiona <kbd>→</kbd> o desliza para continuar</span>
                     <i class="fas fa-arrow-right bounce"></i>
                 </div>
             </div>
         </section>
 
         <!-- Slide 2: ¿Qué es n8n? -->
-        <section class="slide" id="slide-1">
+        <section class="slide" data-presenter="1">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-question-circle"></i> ¿Qué es n8n?</h2>
-                <div class="two-columns">
-                    <div class="column">
-                        <div class="definition-box animate-left">
-                            <div class="n8n-logo">n8n</div>
-                            <p><strong>n8n</strong> (pronunciado "nodemation") es una plataforma de automatización de flujos de trabajo <span class="highlight">open source</span> que permite conectar aplicaciones y servicios.</p>
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-question-circle"></i>
+                    ¿Qué es n8n?
+                </h2>
+                
+                <div class="timeline-container animate-up" style="--delay: 0.2s">
+                    <div class="timeline">
+                        <div class="timeline-item" style="--delay: 0.3s">
+                            <div class="timeline-marker">2019</div>
+                            <div class="timeline-content">
+                                <h4>Fundación</h4>
+                                <p>Jan Oberhauser crea n8n</p>
+                            </div>
                         </div>
-                        <div class="features-grid animate-left" style="animation-delay: 0.2s;">
+                        <div class="timeline-item" style="--delay: 0.4s">
+                            <div class="timeline-marker">2020</div>
+                            <div class="timeline-content">
+                                <h4>Open Source</h4>
+                                <p>Lanzamiento público</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item highlight-item" style="--delay: 0.5s">
+                            <div class="timeline-marker">2024</div>
+                            <div class="timeline-content">
+                                <h4>+50K Estrellas</h4>
+                                <p>GitHub Community</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-columns">
+                    <div class="column animate-left" style="animation-delay: 0.3s">
+                        <div class="definition-box">
+                            <div class="n8n-logo">n8n</div>
+                            <p>
+                                <span class="highlight">n8n</span> es una plataforma de automatización 
+                                <span class="highlight">open-source</span> y <span class="highlight">fair-code</span>
+                                que permite crear flujos de trabajo conectando diferentes aplicaciones 
+                                y servicios sin necesidad de programar.
+                            </p>
+                            <div class="pronunciation">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Se pronuncia: "nodemation" (n-eight-n)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="features-grid">
                             <div class="feature-card">
-                                <i class="fas fa-code-branch"></i>
+                                <i class="fas fa-code"></i>
                                 <span>Open Source</span>
+                                <div class="feature-tooltip">Código abierto en GitHub</div>
                             </div>
                             <div class="feature-card">
                                 <i class="fas fa-server"></i>
                                 <span>Self-hosted</span>
+                                <div class="feature-tooltip">Control total de tus datos</div>
                             </div>
                             <div class="feature-card">
-                                <i class="fas fa-mouse-pointer"></i>
-                                <span>Drag & Drop</span>
+                                <i class="fas fa-paint-brush"></i>
+                                <span>Visual</span>
+                                <div class="feature-tooltip">Interfaz drag-and-drop</div>
                             </div>
                             <div class="feature-card">
-                                <i class="fas fa-plug"></i>
-                                <span>+400 Apps</span>
+                                <i class="fas fa-infinity"></i>
+                                <span>Extensible</span>
+                                <div class="feature-tooltip">+400 nodos disponibles</div>
                             </div>
                         </div>
                     </div>
-                    <div class="column">
-                        <div class="workflow-demo animate-right">
+                    
+                    <div class="column animate-right" style="animation-delay: 0.4s">
+                        <div class="workflow-demo">
                             <div class="workflow-visual">
-                                <div class="node trigger-node" data-tooltip="Trigger: Webhook">
+                                <div class="node trigger-node pulse-animation">
                                     <i class="fas fa-bolt"></i>
+                                    <span class="node-label">Trigger</span>
                                 </div>
-                                <div class="connection"></div>
-                                <div class="node action-node" data-tooltip="HTTP Request">
-                                    <i class="fas fa-globe"></i>
+                                <div class="connection animated-connection"></div>
+                                <div class="node action-node">
+                                    <i class="fas fa-cog"></i>
+                                    <span class="node-label">Procesar</span>
                                 </div>
-                                <div class="connection"></div>
-                                <div class="node action-node" data-tooltip="Enviar Email">
-                                    <i class="fas fa-envelope"></i>
+                                <div class="connection animated-connection"></div>
+                                <div class="node action-node">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span class="node-label">Enviar</span>
                                 </div>
                             </div>
-                            <p class="demo-label">Interfaz Visual de Workflows</p>
+                            <p class="demo-label">Ejemplo de flujo básico</p>
+                        </div>
+                        
+                        <div class="license-info">
+                            <h4><i class="fas fa-certificate"></i> Licencia Fair-Code</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Gratis para uso personal</li>
+                                <li><i class="fas fa-check"></i> Sin límites de ejecuciones</li>
+                                <li><i class="fas fa-check"></i> Self-hosting gratuito</li>
+                                <li><i class="fas fa-building"></i> Licencia comercial disponible</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <span class="stat-number" data-target="400">400</span>
+                                <span class="stat-suffix">+</span>
+                                <p class="stat-label">Nodos</p>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" data-target="50">50</span>
+                                <span class="stat-suffix">K+</span>
+                                <p class="stat-label">GitHub Stars</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -137,346 +244,512 @@
         </section>
 
         <!-- Slide 3: Conceptos Clave -->
-        <section class="slide" id="slide-2">
+        <section class="slide" data-presenter="1">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-puzzle-piece"></i> Conceptos Clave</h2>
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-puzzle-piece"></i>
+                    Conceptos Clave
+                </h2>
+
                 <div class="concepts-container">
-                    <div class="concept-card animate-up" style="--delay: 0.1s;">
+                    <div class="concept-card clickable" style="--delay: 0.1s">
+                        <div class="expand-hint"><i class="fas fa-expand"></i></div>
                         <div class="concept-icon workflow-icon">
                             <i class="fas fa-project-diagram"></i>
                         </div>
-                        <h3>Workflows</h3>
-                        <p>Secuencia de pasos automatizados que se ejecutan en orden definido</p>
+                        <h3>Workflow</h3>
+                        <p>Automatización completa que combina múltiples nodos</p>
                     </div>
-                    <div class="concept-card animate-up" style="--delay: 0.2s;">
+                    
+                    <div class="concept-card clickable" style="--delay: 0.2s">
+                        <div class="expand-hint"><i class="fas fa-expand"></i></div>
                         <div class="concept-icon node-icon">
                             <i class="fas fa-cube"></i>
                         </div>
-                        <h3>Nodos</h3>
-                        <p>Bloques de construcción que realizan tareas específicas</p>
+                        <h3>Nodo</h3>
+                        <p>Bloque individual que realiza una acción específica</p>
                     </div>
-                    <div class="concept-card animate-up" style="--delay: 0.3s;">
+                    
+                    <div class="concept-card clickable" style="--delay: 0.3s">
+                        <div class="expand-hint"><i class="fas fa-expand"></i></div>
                         <div class="concept-icon trigger-icon">
-                            <i class="fas fa-play-circle"></i>
+                            <i class="fas fa-bolt"></i>
                         </div>
-                        <h3>Triggers</h3>
-                        <p>Determinan cuándo se inicia la ejecución del workflow</p>
+                        <h3>Trigger</h3>
+                        <p>Evento que inicia la ejecución del workflow</p>
                     </div>
-                    <div class="concept-card animate-up" style="--delay: 0.4s;">
+                    
+                    <div class="concept-card clickable" style="--delay: 0.4s">
+                        <div class="expand-hint"><i class="fas fa-expand"></i></div>
                         <div class="concept-icon connection-icon">
                             <i class="fas fa-link"></i>
                         </div>
-                        <h3>Conexiones</h3>
-                        <p>Definen el flujo de datos entre los nodos</p>
+                        <h3>Conexión</h3>
+                        <p>Enlace que transfiere datos entre nodos</p>
                     </div>
                 </div>
-                <div class="expressions-demo animate-fade" style="animation-delay: 0.5s;">
+
+                <div class="expressions-demo animate-up" style="--delay: 0.5s">
                     <h4><i class="fas fa-code"></i> Expresiones en n8n</h4>
                     <div class="code-block">
-                        <code>{{ $json.nombre.toUpperCase() }}</code>
-                        <code>{{ $now.format('YYYY-MM-DD') }}</code>
-                        <code>{{ $node["HTTP"].json.data }}</code>
+                        <div class="code-item">
+                            <code>{{ $json.email }}</code>
+                            <span class="code-desc">Acceder a datos</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="code-item">
+                            <code>{{ $node["HTTP"].json.id }}</code>
+                            <span class="code-desc">Datos de otro nodo</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="code-item">
+                            <code>{{ DateTime.now() }}</code>
+                            <span class="code-desc">Fecha actual</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="code-item">
+                            <code>{{ $items.length }}</code>
+                            <span class="code-desc">Contar items</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Slide 4: Arquitectura -->
-        <section class="slide" id="slide-3">
+        <section class="slide" data-presenter="1">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-sitemap"></i> Arquitectura de n8n</h2>
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-cogs"></i>
+                    Arquitectura Técnica
+                </h2>
+
                 <div class="architecture-diagram">
-                    <div class="arch-layer frontend animate-left">
+                    <div class="arch-layer frontend animate-left" style="animation-delay: 0.2s">
                         <div class="layer-header">
                             <i class="fab fa-vuejs"></i>
-                            <span>Frontend (Vue.js)</span>
+                            <span>Frontend</span>
                         </div>
                         <div class="layer-content">
                             <span class="tech-badge">Vue.js 3</span>
                             <span class="tech-badge">TypeScript</span>
                             <span class="tech-badge">Pinia</span>
                         </div>
+                        <p class="layer-details">Editor visual de workflows</p>
                     </div>
-                    <div class="arch-arrow"><i class="fas fa-exchange-alt"></i></div>
-                    <div class="arch-layer backend animate-right">
+                    
+                    <div class="arch-arrow animated-arrow animate-fade" style="animation-delay: 0.4s">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    
+                    <div class="arch-layer backend animate-right" style="animation-delay: 0.3s">
                         <div class="layer-header">
                             <i class="fab fa-node-js"></i>
-                            <span>Backend (Node.js)</span>
+                            <span>Backend</span>
                         </div>
                         <div class="layer-content">
+                            <span class="tech-badge">Node.js</span>
                             <span class="tech-badge">Express</span>
                             <span class="tech-badge">TypeORM</span>
-                            <span class="tech-badge">Bull Queue</span>
                         </div>
+                        <p class="layer-details">Motor de ejecución</p>
                     </div>
                 </div>
-                <div class="storage-section animate-up">
-                    <h4><i class="fas fa-database"></i> Almacenamiento</h4>
-                    <div class="storage-options">
-                        <div class="storage-card">
-                            <i class="fas fa-feather"></i>
-                            <span>SQLite</span>
-                            <small>Desarrollo</small>
+
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="storage-section animate-up" style="--delay: 0.4s">
+                            <h4><i class="fas fa-database"></i> Almacenamiento</h4>
+                            <div class="storage-options">
+                                <div class="storage-card">
+                                    <i class="fas fa-file"></i>
+                                    <span>SQLite</span>
+                                    <small>Por defecto</small>
+                                </div>
+                                <div class="storage-card recommended">
+                                    <i class="fas fa-database"></i>
+                                    <span>PostgreSQL</span>
+                                    <small>Recomendado</small>
+                                </div>
+                                <div class="storage-card">
+                                    <i class="fas fa-database"></i>
+                                    <span>MySQL</span>
+                                    <small>Compatible</small>
+                                </div>
+                            </div>
                         </div>
-                        <div class="storage-card recommended">
-                            <i class="fas fa-elephant"></i>
-                            <span>PostgreSQL</span>
-                            <small>Producción ⭐</small>
-                        </div>
-                        <div class="storage-card">
-                            <i class="fas fa-dolphin"></i>
-                            <span>MySQL</span>
-                            <small>Alternativa</small>
+                    </div>
+                    
+                    <div class="column">
+                        <div class="execution-modes animate-up" style="--delay: 0.5s">
+                            <h4><i class="fas fa-play-circle"></i> Modos de Ejecución</h4>
+                            <div class="modes-grid">
+                                <div class="mode-card">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    <h5>Manual</h5>
+                                    <p>Testing y desarrollo</p>
+                                </div>
+                                <div class="mode-card">
+                                    <i class="fas fa-bolt"></i>
+                                    <h5>Webhook</h5>
+                                    <p>Eventos externos</p>
+                                </div>
+                                <div class="mode-card">
+                                    <i class="fas fa-clock"></i>
+                                    <h5>Schedule</h5>
+                                    <p>Cron programado</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 5: Alternativas -->
-        <section class="slide" id="slide-4">
+        <!-- Slide 5: Nodos e Integraciones -->
+        <section class="slide" data-presenter="1">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-balance-scale"></i> Alternativas a n8n</h2>
-                <div class="comparison-table">
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-plug"></i>
+                    Nodos e Integraciones
+                </h2>
+
+                <div class="nodes-showcase">
+                    <div class="node-category" style="--delay: 0.1s">
+                        <div class="category-header trigger-header">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Triggers</h3>
+                        </div>
+                        <div class="nodes-list">
+                            <div class="node-item">
+                                <i class="fas fa-globe" style="color: #4ecdc4"></i>
+                                <span>Webhook</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-clock" style="color: #ffe66d"></i>
+                                <span>Schedule (Cron)</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-envelope" style="color: #ff6d5a"></i>
+                                <span>Email IMAP</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fab fa-github" style="color: #fff"></i>
+                                <span>GitHub Trigger</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="node-category" style="--delay: 0.2s">
+                        <div class="category-header action-header">
+                            <i class="fas fa-cog"></i>
+                            <h3>Acciones</h3>
+                        </div>
+                        <div class="nodes-list">
+                            <div class="node-item">
+                                <i class="fas fa-network-wired" style="color: #4ecdc4"></i>
+                                <span>HTTP Request</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-code" style="color: #ffe66d"></i>
+                                <span>Function (JS)</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-database" style="color: #ff6d5a"></i>
+                                <span>PostgreSQL</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fab fa-slack" style="color: #e01e5a"></i>
+                                <span>Slack</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="node-category" style="--delay: 0.3s">
+                        <div class="category-header logic-header">
+                            <i class="fas fa-sitemap"></i>
+                            <h3>Lógica</h3>
+                        </div>
+                        <div class="nodes-list">
+                            <div class="node-item">
+                                <i class="fas fa-code-branch" style="color: #4ecdc4"></i>
+                                <span>IF / Switch</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-object-group" style="color: #ffe66d"></i>
+                                <span>Merge</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-redo" style="color: #ff6d5a"></i>
+                                <span>Loop Over Items</span>
+                            </div>
+                            <div class="node-item">
+                                <i class="fas fa-exclamation-triangle" style="color: #fb923c"></i>
+                                <span>Error Trigger</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-integrations animate-up" style="--delay: 0.4s">
+                    <h4><i class="fas fa-star"></i> Integraciones Populares</h4>
+                    <div class="integrations-scroll">
+                        <span class="integration-badge"><i class="fab fa-google" style="color: #4285f4"></i> Google Sheets</span>
+                        <span class="integration-badge"><i class="fab fa-slack" style="color: #e01e5a"></i> Slack</span>
+                        <span class="integration-badge"><i class="fab fa-discord" style="color: #5865f2"></i> Discord</span>
+                        <span class="integration-badge"><i class="fab fa-telegram" style="color: #0088cc"></i> Telegram</span>
+                        <span class="integration-badge"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="integration-badge"><i class="fas fa-database" style="color: #336791"></i> PostgreSQL</span>
+                        <span class="integration-badge"><i class="fab fa-aws" style="color: #ff9900"></i> AWS S3</span>
+                        <span class="integration-badge"><i class="fas fa-robot" style="color: #10a37f"></i> OpenAI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Comparativa (Expositor 2) -->
+        <section class="slide" data-presenter="2">
+            <div class="slide-content">
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-balance-scale"></i>
+                    n8n vs Alternativas
+                </h2>
+                
+                <div class="presenter-change-banner animate-up" style="--delay: 0.1s">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Cambio de Expositor</span>
+                </div>
+
+                <div class="comparison-table animate-up" style="--delay: 0.2s">
                     <div class="comparison-header">
                         <div class="comp-cell">Herramienta</div>
-                        <div class="comp-cell">Tipo</div>
-                        <div class="comp-cell">Integraciones</div>
+                        <div class="comp-cell">Código</div>
                         <div class="comp-cell">Precio</div>
                         <div class="comp-cell">Dificultad</div>
+                        <div class="comp-cell">Mejor para</div>
                     </div>
-                    <div class="comparison-row animate-left" style="--delay: 0.1s;">
-                        <div class="comp-cell tool-name">
-                            <span class="tool-badge n8n">n8n</span>
-                        </div>
-                        <div class="comp-cell">Fair-code</div>
-                        <div class="comp-cell">400+</div>
-                        <div class="comp-cell price-free">Gratis*</div>
-                        <div class="comp-cell">
-                            <div class="difficulty-bar medium"></div>
-                        </div>
+                    <div class="comparison-row selected" style="--delay: 0.3s">
+                        <div class="comp-cell"><span class="tool-badge n8n">n8n</span></div>
+                        <div class="comp-cell"><i class="fas fa-check" style="color: #4ecdc4"></i> Open Source</div>
+                        <div class="comp-cell price-free">Self-host: Gratis</div>
+                        <div class="comp-cell"><div class="difficulty-bar easy"></div></div>
+                        <div class="comp-cell">Desarrolladores, Empresas</div>
                     </div>
-                    <div class="comparison-row animate-left" style="--delay: 0.2s;">
-                        <div class="comp-cell tool-name">
-                            <span class="tool-badge zapier">Zapier</span>
-                        </div>
-                        <div class="comp-cell">SaaS</div>
-                        <div class="comp-cell">6,000+</div>
-                        <div class="comp-cell price-high">$$$$</div>
-                        <div class="comp-cell">
-                            <div class="difficulty-bar easy"></div>
-                        </div>
+                    <div class="comparison-row" style="--delay: 0.4s">
+                        <div class="comp-cell"><span class="tool-badge zapier">Zapier</span></div>
+                        <div class="comp-cell"><i class="fas fa-times" style="color: #ff6d5a"></i> Cerrado</div>
+                        <div class="comp-cell price-high">$20+/mes</div>
+                        <div class="comp-cell"><div class="difficulty-bar easy"></div></div>
+                        <div class="comp-cell">No-técnicos, PyMEs</div>
                     </div>
-                    <div class="comparison-row animate-left" style="--delay: 0.3s;">
-                        <div class="comp-cell tool-name">
-                            <span class="tool-badge make">Make</span>
-                        </div>
-                        <div class="comp-cell">SaaS</div>
-                        <div class="comp-cell">1,500+</div>
-                        <div class="comp-cell price-medium">$$</div>
-                        <div class="comp-cell">
-                            <div class="difficulty-bar medium"></div>
-                        </div>
+                    <div class="comparison-row" style="--delay: 0.5s">
+                        <div class="comp-cell"><span class="tool-badge make">Make</span></div>
+                        <div class="comp-cell"><i class="fas fa-times" style="color: #ff6d5a"></i> Cerrado</div>
+                        <div class="comp-cell price-medium">$9+/mes</div>
+                        <div class="comp-cell"><div class="difficulty-bar medium"></div></div>
+                        <div class="comp-cell">Flujos complejos</div>
                     </div>
-                    <div class="comparison-row animate-left" style="--delay: 0.4s;">
-                        <div class="comp-cell tool-name">
-                            <span class="tool-badge airflow">Airflow</span>
-                        </div>
-                        <div class="comp-cell">Open Source</div>
-                        <div class="comp-cell">Ilimitado</div>
+                    <div class="comparison-row" style="--delay: 0.6s">
+                        <div class="comp-cell"><span class="tool-badge airflow">Airflow</span></div>
+                        <div class="comp-cell"><i class="fas fa-check" style="color: #4ecdc4"></i> Open Source</div>
                         <div class="comp-cell price-free">Gratis</div>
-                        <div class="comp-cell">
-                            <div class="difficulty-bar hard"></div>
-                        </div>
+                        <div class="comp-cell"><div class="difficulty-bar hard"></div></div>
+                        <div class="comp-cell">Data Engineering</div>
+                    </div>
+                    <div class="comparison-row" style="--delay: 0.7s">
+                        <div class="comp-cell"><span class="tool-badge power">Power Automate</span></div>
+                        <div class="comp-cell"><i class="fas fa-times" style="color: #ff6d5a"></i> Cerrado</div>
+                        <div class="comp-cell price-medium">$15+/mes</div>
+                        <div class="comp-cell"><div class="difficulty-bar medium"></div></div>
+                        <div class="comp-cell">Ecosistema Microsoft</div>
                     </div>
                 </div>
-                <div class="decision-tip animate-fade">
+
+                <div class="decision-tip animate-up" style="--delay: 0.8s">
                     <i class="fas fa-lightbulb"></i>
-                    <span>n8n es ideal cuando necesitas <strong>control total</strong> y tienes <strong>equipo técnico</strong></span>
+                    <div>
+                        <strong>Consejo:</strong> Elige n8n si necesitas control total de tus datos, 
+                        personalización avanzada con código, o quieres evitar costos por ejecución.
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 6: Casos de Uso -->
-        <section class="slide" id="slide-5">
+        <!-- Slide 7: Casos de Uso -->
+        <section class="slide" data-presenter="2">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-briefcase"></i> Casos de Uso Reales</h2>
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-briefcase"></i>
+                    Casos de Uso Reales
+                </h2>
+
                 <div class="use-cases-grid">
-                    <div class="use-case-card animate-scale" style="--delay: 0.1s;" onclick="showUseCase(this)">
+                    <div class="use-case-card" style="--delay: 0.1s">
                         <div class="use-case-icon email-icon">
                             <i class="fas fa-envelope-open-text"></i>
                         </div>
-                        <h4>Email Marketing</h4>
-                        <p>Emails automáticos para carritos abandonados</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-clock"></i> 100% tiempo ahorrado
-                        </div>
+                        <h4>Marketing Automation</h4>
+                        <p>Sincronizar leads entre CRM, email y redes sociales automáticamente.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-clock"></i> Ahorra 15h/semana
+                        </span>
                     </div>
-                    <div class="use-case-card animate-scale" style="--delay: 0.2s;" onclick="showUseCase(this)">
+                    
+                    <div class="use-case-card" style="--delay: 0.2s">
                         <div class="use-case-icon monitor-icon">
-                            <i class="fas fa-heartbeat"></i>
+                            <i class="fas fa-chart-line"></i>
                         </div>
-                        <h4>Monitoreo</h4>
-                        <p>Alertas cuando servicios fallan</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-shield-alt"></i> 24/7 automático
-                        </div>
+                        <h4>Monitoreo de Sistemas</h4>
+                        <p>Alertas automáticas en Slack/Discord cuando hay errores en producción.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-bell"></i> Respuesta inmediata
+                        </span>
                     </div>
-                    <div class="use-case-card animate-scale" style="--delay: 0.3s;" onclick="showUseCase(this)">
+                    
+                    <div class="use-case-card" style="--delay: 0.3s">
                         <div class="use-case-icon crm-icon">
-                            <i class="fas fa-users-cog"></i>
+                            <i class="fas fa-users"></i>
                         </div>
-                        <h4>Sync CRM</h4>
-                        <p>Sincronizar HubSpot ↔ Salesforce</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-sync"></i> Tiempo real
-                        </div>
+                        <h4>Sincronización CRM</h4>
+                        <p>Conectar Salesforce, HubSpot o cualquier CRM con tus herramientas.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-sync"></i> Datos siempre actualizados
+                        </span>
                     </div>
-                    <div class="use-case-card animate-scale" style="--delay: 0.4s;" onclick="showUseCase(this)">
+                    
+                    <div class="use-case-card" style="--delay: 0.4s">
                         <div class="use-case-icon ai-icon">
                             <i class="fas fa-robot"></i>
                         </div>
-                        <h4>Chatbot IA</h4>
-                        <p>Asistente virtual con OpenAI</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-bolt"></i> Respuesta instantánea
-                        </div>
+                        <h4>Integración con IA</h4>
+                        <p>Procesar datos con OpenAI, clasificar emails, generar respuestas automáticas.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-brain"></i> IA aplicada
+                        </span>
                     </div>
-                    <div class="use-case-card animate-scale" style="--delay: 0.5s;" onclick="showUseCase(this)">
+                    
+                    <div class="use-case-card" style="--delay: 0.5s">
                         <div class="use-case-icon docs-icon">
-                            <i class="fas fa-file-invoice"></i>
+                            <i class="fas fa-file-alt"></i>
                         </div>
-                        <h4>Documentos</h4>
-                        <p>Procesar facturas con OCR</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-percentage"></i> 97% más rápido
-                        </div>
+                        <h4>Generación de Reportes</h4>
+                        <p>Crear reportes automáticos desde múltiples fuentes de datos.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-chart-pie"></i> Reportes diarios
+                        </span>
                     </div>
-                    <div class="use-case-card animate-scale" style="--delay: 0.6s;" onclick="showUseCase(this)">
+                    
+                    <div class="use-case-card" style="--delay: 0.6s">
                         <div class="use-case-icon devops-icon">
                             <i class="fas fa-code-branch"></i>
                         </div>
-                        <h4>CI/CD</h4>
-                        <p>Notificaciones de deployments</p>
-                        <div class="savings-badge">
-                            <i class="fas fa-rocket"></i> DevOps automático
-                        </div>
+                        <h4>DevOps Pipeline</h4>
+                        <p>Automatizar deployments, notificaciones de CI/CD, backups programados.</p>
+                        <span class="savings-badge">
+                            <i class="fas fa-rocket"></i> Deploy automático
+                        </span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 7: Demo Práctica -->
-        <section class="slide" id="slide-6">
+        <!-- Slide 8: Demo Práctica -->
+        <section class="slide" data-presenter="2">
             <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-code"></i> Demo Práctica</h2>
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-rocket"></i>
+                    Demostración Práctica
+                </h2>
+
                 <div class="demo-container">
-                    <div class="installation-steps">
-                        <h4><i class="fas fa-download"></i> Instalación con Docker</h4>
-                        <div class="terminal animate-left">
+                    <div class="installation-steps animate-left" style="animation-delay: 0.2s">
+                        <h4><i class="fas fa-download"></i> Instalación Rápida</h4>
+                        
+                        <div class="terminal">
                             <div class="terminal-header">
                                 <span class="dot red"></span>
                                 <span class="dot yellow"></span>
                                 <span class="dot green"></span>
                                 <span class="terminal-title">Terminal</span>
+                                <button class="copy-terminal" title="Copiar">
+                                    <i class="fas fa-copy"></i>
+                                </button>
                             </div>
                             <div class="terminal-body">
-                                <code class="command">
-                                    <span class="prompt">$</span> docker run -it --rm \<br>
-                                    <span class="indent">--name n8n \</span><br>
-                                    <span class="indent">-p 5678:5678 \</span><br>
-                                    <span class="indent">n8nio/n8n</span>
+                                <code>
+<span class="prompt">$</span> <span class="comment"># Con Docker (recomendado)</span>
+<span class="prompt">$</span> docker run -it --rm \
+<span class="indent">--name n8n \</span>
+<span class="indent">-p 5678:5678 \</span>
+<span class="indent">n8nio/n8n</span>
+
+<span class="prompt">$</span> <span class="comment"># O con npm</span>
+<span class="prompt">$</span> npm install n8n -g
+<span class="prompt">$</span> n8n start
                                 </code>
                             </div>
                         </div>
+                        
+                        <div class="quick-links">
+                            <a href="https://n8n.io" target="_blank" class="quick-link">
+                                <i class="fas fa-globe"></i> n8n.io
+                            </a>
+                            <a href="https://docs.n8n.io" target="_blank" class="quick-link">
+                                <i class="fas fa-book"></i> Docs
+                            </a>
+                        </div>
                     </div>
-                    <div class="workflow-builder animate-right">
-                        <h4><i class="fas fa-project-diagram"></i> Workflow de Ejemplo</h4>
+
+                    <div class="workflow-builder animate-right" style="animation-delay: 0.3s">
+                        <h4><i class="fas fa-project-diagram"></i> Workflow en Vivo</h4>
+                        
                         <div class="interactive-workflow">
                             <div class="workflow-node" data-step="1">
                                 <div class="node-content webhook">
                                     <i class="fas fa-bolt"></i>
                                     <span>Webhook</span>
                                 </div>
-                                <div class="node-description">Recibe datos POST</div>
+                                <p class="node-description">Recibe datos</p>
                             </div>
-                            <div class="workflow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+                            <span class="workflow-arrow"><i class="fas fa-arrow-right"></i></span>
                             <div class="workflow-node" data-step="2">
                                 <div class="node-content validate">
-                                    <i class="fas fa-check-double"></i>
+                                    <i class="fas fa-check"></i>
                                     <span>Validar</span>
                                 </div>
-                                <div class="node-description">Verifica campos</div>
+                                <p class="node-description">IF condición</p>
                             </div>
-                            <div class="workflow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+                            <span class="workflow-arrow"><i class="fas fa-arrow-right"></i></span>
                             <div class="workflow-node" data-step="3">
                                 <div class="node-content database">
                                     <i class="fas fa-database"></i>
-                                    <span>PostgreSQL</span>
+                                    <span>Guardar</span>
                                 </div>
-                                <div class="node-description">Guarda registro</div>
+                                <p class="node-description">PostgreSQL</p>
                             </div>
-                            <div class="workflow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+                            <span class="workflow-arrow"><i class="fas fa-arrow-right"></i></span>
                             <div class="workflow-node" data-step="4">
                                 <div class="node-content notify">
                                     <i class="fab fa-slack"></i>
-                                    <span>Slack</span>
+                                    <span>Notificar</span>
                                 </div>
-                                <div class="node-description">Notifica equipo</div>
+                                <p class="node-description">Slack msg</p>
                             </div>
                         </div>
-                        <button class="demo-btn" id="runDemo">
-                            <i class="fas fa-play"></i> Simular Ejecución
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 8: Evaluación -->
-        <section class="slide" id="slide-7">
-            <div class="slide-content">
-                <h2 class="slide-title"><i class="fas fa-chart-line"></i> Evaluación</h2>
-                <div class="evaluation-container">
-                    <div class="pros-cons">
-                        <div class="pros-section animate-left">
-                            <h4><i class="fas fa-check-circle"></i> Ventajas</h4>
-                            <ul>
-                                <li><i class="fas fa-lock"></i> Control total de datos (Self-hosted)</li>
-                                <li><i class="fas fa-dollar-sign"></i> Costo efectivo (Gratis)</li>
-                                <li><i class="fas fa-code"></i> Flexibilidad con código</li>
-                                <li><i class="fas fa-eye"></i> Interfaz visual intuitiva</li>
-                                <li><i class="fas fa-shield-alt"></i> Cumplimiento normativo</li>
-                            </ul>
+                        
+                        <div class="demo-controls">
+                            <button class="demo-btn" id="runDemo">
+                                <i class="fas fa-play"></i> Ejecutar Demo
+                            </button>
+                            <button class="demo-btn secondary" id="resetDemo">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
                         </div>
-                        <div class="cons-section animate-right">
-                            <h4><i class="fas fa-times-circle"></i> Desventajas</h4>
-                            <ul>
-                                <li><i class="fas fa-graduation-cap"></i> Curva de aprendizaje</li>
-                                <li><i class="fas fa-server"></i> Requiere infraestructura</li>
-                                <li><i class="fas fa-plug"></i> Menos integraciones que Zapier</li>
-                                <li><i class="fas fa-book"></i> Documentación mejorable</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="decision-tree animate-up">
-                        <h4><i class="fas fa-sitemap"></i> ¿Cuándo usar n8n?</h4>
-                        <div class="tree-container">
-                            <div class="tree-question">¿Necesitas self-hosted?</div>
-                            <div class="tree-branches">
-                                <div class="tree-branch yes">
-                                    <span class="branch-label">SÍ</span>
-                                    <div class="tree-result n8n-result">
-                                        <i class="fas fa-check"></i> n8n
-                                    </div>
-                                </div>
-                                <div class="tree-branch no">
-                                    <span class="branch-label">NO</span>
-                                    <div class="tree-result other-result">
-                                        <i class="fas fa-cloud"></i> Zapier/Make
-                                    </div>
-                                </div>
-                            </div>
+                        
+                        <div class="execution-log hidden" id="executionLog">
+                            <h5><i class="fas fa-terminal"></i> Log de Ejecución</h5>
+                            <div class="log-content"></div>
                         </div>
                     </div>
                 </div>
@@ -484,34 +757,46 @@
         </section>
 
         <!-- Slide 9: Conclusiones -->
-        <section class="slide" id="slide-8">
-            <div class="slide-content conclusion-slide">
-                <h2 class="slide-title"><i class="fas fa-flag-checkered"></i> Conclusiones</h2>
+        <section class="slide conclusion-slide" data-presenter="2">
+            <div class="slide-content">
+                <h2 class="slide-title animate-title">
+                    <i class="fas fa-star"></i>
+                    Conclusiones
+                </h2>
+
                 <div class="key-points">
-                    <div class="key-point animate-up" style="--delay: 0.1s;">
+                    <div class="key-point" style="--delay: 0.1s">
                         <div class="point-number">1</div>
                         <div class="point-content">
-                            <h4>Automatización es Esencial</h4>
-                            <p>Delega lo repetitivo a flujos automatizados</p>
+                            <h4>Open Source & Self-Hosted</h4>
+                            <p>Control total de datos, sin límites de ejecuciones, gratis para siempre.</p>
                         </div>
                     </div>
-                    <div class="key-point animate-up" style="--delay: 0.2s;">
+                    <div class="key-point" style="--delay: 0.2s">
                         <div class="point-number">2</div>
                         <div class="point-content">
-                            <h4>Low-Code ≠ No-Code</h4>
-                            <p>n8n ofrece balance entre visual y código</p>
+                            <h4>Visual + Código</h4>
+                            <p>Combina simplicidad visual con la potencia de JavaScript cuando lo necesites.</p>
                         </div>
                     </div>
-                    <div class="key-point animate-up" style="--delay: 0.3s;">
+                    <div class="key-point" style="--delay: 0.3s">
                         <div class="point-number">3</div>
                         <div class="point-content">
-                            <h4>Elige según tu contexto</h4>
-                            <p>No hay "mejor herramienta", solo la más adecuada</p>
+                            <h4>+400 Integraciones</h4>
+                            <p>Conecta prácticamente cualquier servicio o API con nodos listos para usar.</p>
+                        </div>
+                    </div>
+                    <div class="key-point" style="--delay: 0.4s">
+                        <div class="point-number">4</div>
+                        <div class="point-content">
+                            <h4>Comunidad Activa</h4>
+                            <p>+50K estrellas en GitHub, documentación completa, soporte de comunidad.</p>
                         </div>
                     </div>
                 </div>
-                <div class="resources animate-fade">
-                    <h4><i class="fas fa-external-link-alt"></i> Recursos</h4>
+
+                <div class="resources animate-up" style="--delay: 0.5s">
+                    <h4><i class="fas fa-link"></i> Recursos</h4>
                     <div class="resource-links">
                         <a href="https://n8n.io" target="_blank" class="resource-link">
                             <i class="fas fa-globe"></i> n8n.io
@@ -522,29 +807,53 @@
                         <a href="https://github.com/n8n-io/n8n" target="_blank" class="resource-link">
                             <i class="fab fa-github"></i> GitHub
                         </a>
+                        <a href="https://community.n8n.io" target="_blank" class="resource-link">
+                            <i class="fas fa-users"></i> Comunidad
+                        </a>
                     </div>
                 </div>
-                <div class="thank-you animate-scale">
+
+                <div class="thank-you animate-up" style="--delay: 0.6s">
                     <h2>¡Gracias!</h2>
                     <p>¿Preguntas?</p>
                     <div class="contact-icons">
-                        <i class="fas fa-question-circle"></i>
-                        <i class="fas fa-comments"></i>
-                        <i class="fas fa-hand-paper"></i>
+                        <i class="fab fa-github"></i>
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fas fa-envelope"></i>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- Indicador de teclas -->
+    <!-- Navigation Controls -->
+    <nav class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="Anterior (←)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
+        </span>
+        <button class="nav-btn" id="nextBtn" title="Siguiente (→)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="nav-btn" id="fullscreenBtn" title="Pantalla completa (F)">
+            <i class="fas fa-expand"></i>
+        </button>
+    </nav>
+
+    <!-- Keyboard Hints -->
     <div class="keyboard-hints">
-        <span><kbd>←</kbd><kbd>→</kbd> Navegar</span>
-        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Navegar</span>
         <span><kbd>M</kbd> Menú</span>
+        <span><kbd>F</kbd> Fullscreen</span>
+        <span><kbd>T</kbd> Timer</span>
     </div>
 
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Script -->
     <script src="script.js"></script>
 </body>
 </html>
