@@ -1254,7 +1254,110 @@ body {
 }
 
 /* =============================================
-   SLIDE 9: CONCLUSIONES
+   SLIDE 12: MEJORES PRÁCTICAS
+   ============================================= */
+.practices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.practice-card {
+    padding: 25px;
+    text-align: left;
+    transition: all var(--transition-smooth);
+}
+
+.practice-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.practice-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.practice-icon i {
+    font-size: 1.4rem;
+    color: white;
+}
+
+.practice-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.practice-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.practice-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.practice-list li i {
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+.tips-highlight {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 30px;
+    background: linear-gradient(135deg, rgba(255, 109, 90, 0.1), rgba(78, 205, 196, 0.1));
+    border-left: 4px solid var(--primary);
+}
+
+.tip-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tip-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.tip-content h4 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.tip-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.tip-content strong {
+    color: var(--accent);
+}
+
+/* =============================================
+   SLIDE 13: CONCLUSIONES
    ============================================= */
 .conclusions-wrapper {
     display: flex;
@@ -1445,6 +1548,7 @@ body {
     .integrations-grid { grid-template-columns: repeat(2, 1fr); }
     .concepts-grid { grid-template-columns: 1fr; }
     .demo-steps { grid-template-columns: repeat(2, 1fr); }
+    .practices-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 992px) {
@@ -1458,6 +1562,8 @@ body {
     .arch-level.level-3 { flex-direction: column; }
     .code-examples { grid-template-columns: 1fr; }
     .progress-dots { display: none; }
+    .practices-grid { grid-template-columns: 1fr; }
+    .tips-highlight { flex-direction: column; text-align: center; }
 }
 
 @media (max-width: 768px) {
